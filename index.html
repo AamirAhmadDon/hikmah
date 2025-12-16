@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hikmah - Islamic Knowledge Assistant</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .light-theme {
+            --bg-primary: #F5F1E8;
+            --bg-secondary: #FFFFFF;
+            --text-primary: #2C3E2C;
+            --text-secondary: #5C6B5C;
+            --accent: #3D7C4C;
+            --accent-light: #E8F5E9;
+            --border: #D4C5A9;
+        }
+        
+        .dark-theme {
+            --bg-primary: #1A1A1A;
+            --bg-secondary: #2D2D2D;
+            --text-primary: #E8D7C3;
+            --text-secondary: #B8A88A;
+            --accent: #D4AF37;
+            --accent-light: #3D3D3D;
+            --border: #4A4A4A;
+        }
+        
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+        }
+        
+        .chat-container {
+            background-color: var(--bg-secondary);
+            border-color: var(--border);
+        }
+        
+        .user-message {
+            background-color: var(--accent);
+            color: white;
+        }
+        
+        .assistant-message {
+            background-color: var(--accent-light);
+            color: var(--text-primary);
+        }
+        
+        .input-field {
+            background-color: var(--bg-secondary);
+            color: var(--text-primary);
+            border-color: var(--border);
+        }
+        
+        .btn-primary {
+            background-color: var(--accent);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            opacity: 0.9;
+        }
+        
+        #messages {
+            height: 500px;
+            overflow-y: auto;
+        }
+        
+        .message {
+            margin-bottom: 16px;
+            padding: 12px;
+            border-radius: 8px;
+            max-width: 80%;
+        }
+        
+        .user-message {
+            margin-left: auto;
+        }
+        
+        .assistant-message {
+            margin-right: auto;
+        }
+        
+        .loading {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: var(--accent);
+            animation: pulse 1.4s infinite ease-in-out;
+        }
+        
+        .loading:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+        
+        .loading:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+        
+        @keyframes pulse {
+            0%, 80%, 100% {
+                opacity: 0.3;
+            }
+            40% {
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body class="light-theme">
+    <div class="min-h-screen p-4">
+        <div class="max-w-4xl mx-auto">
+            <!-- Header -->
+            <div class="chat-container border rounded-lg p-4 mb-4 shadow-lg">
+                <div class="flex justify-between items-center">
+                    <div>
+                        <h1 class="text-2xl font-bold">حِكْمَة Hikmah</h1>
+                        <p class="text-sm" style="color: var(--text-secondary)">Islamic Knowledge Assistant for Muslim Youth</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <button id="themeToggle" class="btn-primary px-4 py-2 rounded-lg text-sm font-medium">
+                            Toggle Theme
+                        </button>
+                        <button id="exportChat" class="btn-primary px-4 py-2 rounded-lg text-sm font-medium">
+                            Export Chat
+                        </button>
+                        <button id="clearChat" class="btn-primary px-4 py-2 rounded-lg text-sm font-medium">
+                            Clear
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chat Messages -->
+            <div class="chat-container border rounded-lg p-4 mb-4 shadow-lg">
+                <div id="messages" class="flex flex-col"></div>
+            </div>
+
+            <!-- Input Area -->
+            <div class="chat-container border rounded-lg p-4 shadow-lg">
+                <div class="flex gap-2">
+                    <input 
+                        type="text" 
+                        id="userInput" 
+                        placeholder="Ask about Islam, fiqh, Quran, hadith..."
+                        class="input-field flex-1 px-4 py-3 rounded-lg border focus:outline-none focus:ring-2 focus:ring-opacity-50"
+                        style="focus:ring-color: var(--accent)"
+                    >
+                    <button id="sendBtn" class="btn-primary px-6 py-3 rounded-lg font-medium">
+                        Send
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="chatbot.js"></script>
+</body>
+</html>
